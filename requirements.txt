@@ -1,0 +1,8 @@
+boto3
+requests
+netaddr
+openshift
+kubernetes
+dnspython
+pyvmomi
+psycopg2-binary
