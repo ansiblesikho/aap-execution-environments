@@ -1,0 +1,21 @@
+version: 3
+
+images:
+  base_image:
+    name: registry.redhat.io/ansible-automation-platform-26/ee-supported-rhel9:latest
+
+dependencies:
+  galaxy: requirements.yml
+  python: requirements.txt
+
+additional_build_steps:
+
+  prepend_base:
+
+    - RUN dnf install -y git
+    - RUN dnf install -y jq
+    - RUN dnf install -y bind-utils
+
+  append_final:
+
+    - RUN mkdir /opt/demo
